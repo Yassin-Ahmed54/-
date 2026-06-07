@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مكتب الابداع</title>
+    <link rel="icon" type="image/png" href="logo.jpeg" class="logo">
+    <meta name="description" content="Professional photo layout and smart printing system for high-quality exports and conversions.">
+    <meta name="author" content="Yassin Ahmed">
+    <meta name="application-name" content="Custom Print by Yassin Ahmed">
+    
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- QRCode.js (bundled locally so it works offline / file://) -->
+    <script src="lib/qrcode.min.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>     
+        <div class="blob blob-3"></div>
+    </div>
+
+    <header>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">
+            <i data-lucide="moon" class="theme-icon-moon"></i>
+            <i data-lucide="sun" class="theme-icon-sun"></i>
+        </button>
+    </header>
+
+    <div id="app">
+        <!-- Views will be injected here via JavaScript -->
+        <div id="view-home" class="view active">
+            <main class="hero">
+                <div class="container">
+                    <div class="badge-wrapper">
+                        <div class="badge">
+                            <i data-lucide="sparkles"></i>
+                            <span>Professional Grade Platform</span>
+                        </div>
+                    </div>
+
+                    <h1 class="main-title">مكتبه الابداع لخدمات الطباعه</h1>
+                    <p class="subtitle">Professional Photo Layout & Smart Printing System</p>
+
+                    <div class="cta-buttons">
+                        <a href="custom-print.html" class="btn btn-primary">
+                            <i data-lucide="printer"></i>
+                            <span>Custom Print</span>
+                        </a>
+                        <button class="btn btn-secondary" onclick="navigateTo('conversions')">
+                            <i data-lucide="file-text"></i>
+                            <span>Convert File</span>
+                        </button>
+                    </div>
+
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="icon-box icon-purple">
+                                <i data-lucide="layout"></i>
+                            </div>
+                            <h3>Smart Layout Engine</h3>
+                            <p>Auto-arrange photos with precision grid controls</p>
+                        </div>
+
+                        <div class="feature-card">
+                            <div class="icon-box icon-blue">
+                                <i data-lucide="printer"></i>
+                            </div>
+                            <h3>Print Ready Export</h3>
+                            <p>Export to PDF, PNG, or JPG at exact print scale</p>
+                        </div>
+
+                        <div class="feature-card">
+                            <div class="icon-box icon-indigo">
+                                <i data-lucide="file-search"></i>
+                            </div>
+                            <h3>File Conversion Tools</h3>
+                            <p>Convert images to QR codes, PDFs to Word documents</p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <div id="view-conversions" class="view">
+            <nav class="back-nav">
+                <div onclick="navigateTo('home')" class="back-link">
+                    <i data-lucide="arrow-left"></i>
+                    <span>Back to Home</span>
+                </div>
+            </nav>
+            <main class="conversion-container">
+                <h1 class="conversion-title">File Conversion Tools</h1>
+                <p class="conversion-subtitle">Convert your files with professional-grade tools</p>
+                <div class="tools-grid">
+                    <div class="tool-card" onclick="navigateTo('tool-image-qr')">
+                        <div class="tool-icon icon-qr-image">
+                            <i data-lucide="qr-code"></i>
+                        </div>
+                        <h3>Image to QR Code</h3>
+                        <p>Convert any image into a QR code</p>
+                    </div>
+                    <div class="tool-card" onclick="navigateTo('tool-file-qr')">
+                        <div class="tool-icon icon-qr-file">
+                            <i data-lucide="file-up"></i>
+                        </div>
+                        <h3>File to QR Code</h3>
+                        <p>Generate a QR code download link for any file</p>
+                    </div>
+                    <div class="tool-card" onclick="navigateTo('tool-pdf-word')">
+                        <div class="tool-icon icon-pdf-word">
+                            <i data-lucide="file-text"></i>
+                        </div>
+                        <h3>PDF to Word</h3>
+                        <p>Convert PDF documents to editable Word files</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <div id="view-tool" class="view">
+            <nav class="back-nav">
+                <div onclick="navigateTo('conversions')" class="back-link">
+                    <i data-lucide="arrow-left"></i>
+                    <span>Back to Tools</span>
+                </div>
+            </nav>
+            <main class="tool-container">
+                <div class="upload-card">
+                    <div class="tool-header">
+                        <div id="tool-icon" class="header-icon">
+                            <!-- Icon injected here -->
+                        </div>
+                        <div class="header-text">
+                            <h1 id="tool-title">Tool Title</h1>
+                            <p id="tool-subtitle">Tool description goes here</p>
+                        </div>
+                    </div>
+                    <div class="upload-area">
+                        <input type="file" id="tool-file-input" class="file-input">
+                        <div id="tool-upload-circle" class="upload-circle">
+                            <i data-lucide="upload" style="width: 32px; height: 32px;"></i>
+                        </div>
+                        <h2 id="tool-upload-title">Upload File</h2>
+                        <p id="tool-upload-desc">Click to browse or drag and drop</p>
+                        <p id="tool-formats" class="formats">Formats info</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Specific View for Image to QR Code -->
+        <div id="view-tool-image-qr" class="view">
+            <nav class="back-nav">
+                <div onclick="navigateTo('conversions')" class="back-link">
+                    <i data-lucide="arrow-left"></i>
+                    <span>Back to Tools</span>
+                </div>
+            </nav>
+            <main class="tool-container">
+                <div class="tool-card-qr" id="image-to-qr">
+                    <div class="tool-header">
+                        <div class="header-icon icon-qr-image">
+                            <i data-lucide="image"></i>
+                        </div>
+                        <div class="header-text">
+                            <h1>Image to QR Code</h1>
+                            <p>Convert your image into a scannable QR code</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Upload Area -->
+                    <div class="upload-zone" id="qr-upload-zone">
+                        <i data-lucide="upload-cloud"></i>
+                        <p>Click or drag image here</p>
+                        <input type="file" id="qr-file-input" accept="image/*" hidden>
+                    </div>
+                    
+                    <!-- File Info -->
+                    <div id="qr-file-info" class="file-info hidden">
+                        <i data-lucide="check-circle"></i>
+                        <span id="qr-file-name">No file selected</span>
+                    </div>
+
+                    <div id="qr-status" class="qr-status hidden"></div>
+                    
+                    <p class="support-text">Supports: JPG, PNG, WebP, GIF</p>
+                </div>
+            </main>
+        </div>
+
+        <!-- File to QR Code -->
+        <div id="view-tool-file-qr" class="view">
+            <nav class="back-nav">
+                <div onclick="navigateTo('conversions')" class="back-link">
+                    <i data-lucide="arrow-left"></i>
+                    <span>Back to Tools</span>
+                </div>
+            </nav>
+            <main class="tool-container">
+                <div class="tool-card-qr" id="file-to-qr">
+                    <div class="tool-header">
+                        <div class="header-icon icon-qr-file">
+                            <i data-lucide="file-up"></i>
+                        </div>
+                        <div class="header-text">
+                            <h1>File to QR Code</h1>
+                            <p>Embed any small file in a scannable QR code</p>
+                        </div>
+                    </div>
+
+                    <div class="upload-zone" id="file-qr-upload-zone">
+                        <i data-lucide="upload-cloud"></i>
+                        <p>Click or drag file here</p>
+                        <input type="file" id="file-qr-input" hidden>
+                    </div>
+
+                    <div id="file-qr-info" class="file-info hidden">
+                        <i data-lucide="check-circle"></i>
+                        <span id="file-qr-name">No file selected</span>
+                    </div>
+
+                    <div id="file-qr-status" class="qr-status hidden"></div>
+
+                    <div id="file-qr-meta" class="file-qr-meta hidden"></div>
+
+                    <div id="file-qr-code-container" class="qr-container hidden">
+                        <div id="file-qrcode"></div>
+                    </div>
+
+                    <button id="save-file-qr-btn" class="action-btn hidden">
+                        <i data-lucide="download"></i>
+                        Save QR as PNG
+                    </button>
+
+                    <div class="text-input-group hidden" id="file-qr-text-group">
+                        <label for="file-qr-text-input">Text under QR Code (optional)</label>
+                        <input type="text" id="file-qr-text-input" placeholder="e.g., 'Scan to download'" maxlength="100">
+                    </div>
+
+                    <div id="file-qr-display-text" class="qr-display-text hidden"></div>
+
+                    <p class="support-text">Any file type · Max ~2 KB after encoding · Images are auto-compressed</p>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>

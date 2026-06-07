@@ -1,0 +1,135 @@
+═══════════════════════════════════════════════════════════
+  🎨 BACKGROUND REMOVAL - QUICK START GUIDE
+═══════════════════════════════════════════════════════════
+
+YOUR SYSTEM IS ALREADY CONFIGURED! ✅
+
+═══════════════════════════════════════════════════════════
+  📋 3 SIMPLE STEPS TO START
+═══════════════════════════════════════════════════════════
+
+STEP 1: Start Backend Server
+────────────────────────────
+Open terminal in "backend" folder and run:
+
+    node server.js
+
+You should see:
+    🚀 Server running at http://127.0.0.1:3000
+    Checking API Key: EXISTS
+
+⚠️ KEEP THIS TERMINAL OPEN!
+
+
+STEP 2: Test Backend (Optional)
+────────────────────────────────
+Open NEW terminal and run:
+
+    curl http://127.0.0.1:3000/health
+
+Expected: {"status":"ok","message":"Backend is running"}
+
+
+STEP 3: Open Test Page
+────────────────────────
+Double-click: test-bg-removal.html
+
+OR right-click → Open with → Chrome/Edge/Firefox
+
+
+═══════════════════════════════════════════════════════════
+  🎯 USING THE TEST PAGE
+═══════════════════════════════════════════════════════════
+
+1. Click upload area or drag & drop an image
+2. Click "Remove Background"
+3. Wait 10-15 seconds
+4. View result on the right side
+5. Click "Download Result" to save
+
+
+═══════════════════════════════════════════════════════════
+  🔑 YOUR API KEY INFO
+═══════════════════════════════════════════════════════════
+
+Location: backend/.env
+Current Key: JYP225bGNCDGnH85R6RtVV37
+Free Limit: 50 API calls per month
+
+Check usage at: https://www.remove.bg/users/sign_in
+
+
+═══════════════════════════════════════════════════════════
+  ⚠️ TROUBLESHOOTING
+═══════════════════════════════════════════════════════════
+
+PROBLEM: "Unable to connect to server"
+SOLUTION: Make sure backend server is running (Step 1)
+
+PROBLEM: "API quota limit reached"
+SOLUTION: You used all 50 free calls this month. Wait or upgrade.
+
+PROBLEM: Takes too long
+SOLUTION: Use smaller images (<2MB) for faster processing
+
+PROBLEM: CORS errors
+SOLUTION: Backend already has CORS enabled. Try restarting server.
+
+
+═══════════════════════════════════════════════════════════
+  📁 YOUR FILES
+═══════════════════════════════════════════════════════════
+
+backend/server.js          → Backend code (READY ✅)
+backend/.env               → API key (CONFIGURED ✅)
+backend/package.json       → Dependencies (INSTALLED ✅)
+test-bg-removal.html       → Test page (NEW ✅)
+BACKGROUND_REMOVAL_SETUP.md → Full guide (NEW ✅)
+
+
+═══════════════════════════════════════════════════════════
+  🚀 COMMAND CHEAT SHEET
+═══════════════════════════════════════════════════════════
+
+# Start backend
+cd backend
+node server.js
+
+# Test health check
+curl http://127.0.0.1:3000/health
+
+# Stop backend
+Press Ctrl+C in the backend terminal
+
+
+═══════════════════════════════════════════════════════════
+  💡 INTEGRATION WITH YOUR MAIN APP
+═══════════════════════════════════════════════════════════
+
+Your main app (custom-print.html) ALREADY has background removal!
+
+Just:
+1. Start the backend (node server.js)
+2. Open custom-print.html
+3. Toggle "Remove Background" checkbox
+4. Upload an image
+5. It will automatically remove the background!
+
+
+═══════════════════════════════════════════════════════════
+  📞 NEED HELP?
+═══════════════════════════════════════════════════════════
+
+1. Read: BACKGROUND_REMOVAL_SETUP.md (detailed guide)
+2. Check backend terminal for error messages
+3. Check browser console (F12) for frontend errors
+4. Test with curl to isolate issues
+
+
+═══════════════════════════════════════════════════════════
+  ✅ THAT'S IT!
+═══════════════════════════════════════════════════════════
+
+Your system is fully configured and ready to use.
+Just start the backend and you're good to go! 🎉
+

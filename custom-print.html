@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مكتب الابداع | طباعه</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="shortcut icon" href="logo.jpeg" type="image/x-icon" class="logo">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- PDF Export Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    
+    <!-- Image Cropper -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+    
+    <link rel="stylesheet" href="custom-print.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="print-header">
+        <div class="header-content">
+            <a href="index.html" class="back-btn">
+                <i data-lucide="arrow-left"></i>
+                <span>Back</span>
+            </a>
+            <h1 class="header-title">Custom Print</h1>
+            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode"><i data-lucide="moon" class="theme-icon-moon"></i><i data-lucide="sun" class="theme-icon-sun"></i></button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="print-main">
+        <!-- Left Panel -->
+        <aside class="control-panel">
+            <!-- Step 1: Layout Configuration -->
+            <div id="layout-panel" class="panel-content active">
+                <div class="panel-header">
+                    <h2>Layout Configuration</h2>
+                    <p>Configure your paper settings</p>
+                </div>
+
+                <div class="form-group">
+                    <label>Paper Size</label>
+                    <div class="paper-size-options">
+                        <button class="size-btn active" data-size="a4">A4</button>
+                        <button class="size-btn" data-size="a5">A5</button>
+                        <button class="size-btn" data-size="a6">A6</button>
+                        <button class="size-btn" data-size="custom">Custom</button>
+                    </div>
+                </div>
+
+                <div id="custom-size-inputs" class="form-group hidden">
+                    <div class="input-row">
+                        <div class="input-field">
+                            <label>Width (mm)</label>
+                            <input type="number" id="custom-width" placeholder="210" min="50" max="500">
+                        </div>
+                        <div class="input-field">
+                            <label>Height (mm)</label>
+                            <input type="number" id="custom-height" placeholder="297" min="50" max="500">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Orientation</label>
+                    <div class="orientation-options">
+                        <button class="orientation-btn active" data-orientation="portrait">
+                            <i data-lucide="smartphone"></i>
+                            <span>Portrait</span>
+                        </button>
+                        <button class="orientation-btn" data-orientation="landscape">
+                            <i data-lucide="tablet"></i>
+                            <span>Landscape</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="toggle-row">
+                        <label>Border</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="border-toggle">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div id="border-settings" class="form-group hidden">
+                    <div class="input-field">
+                        <label>Border Thickness (px)</label>
+                        <input type="range" id="border-thickness" min="1" max="20" value="2">
+                        <span id="thickness-value">2px</span>
+                    </div>
+                    <div class="input-field">
+                        <label>Border Color</label>
+                        <input type="color" id="border-color" value="#000000">
+                    </div>
+                </div>
+
+                <button class="primary-btn" id="next-btn">
+                    <span>Next</span>
+                    <i data-lucide="arrow-right"></i>
+                </button>
+            </div>
+
+            <!-- Step 2: Upload Section -->
+            <div id="upload-panel" class="panel-content">
+                <div class="panel-header">
+                    <button class="back-step-btn" id="back-to-layout">
+                        <i data-lucide="arrow-left"></i>
+                    </button>
+                    <div>
+                        <h2>Upload Image</h2>
+                        <p>Drag and drop or click to upload</p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="toggle-row">
+                        <label>
+                            <i data-lucide="scissors" style="width:16px;height:16px;display:inline-block;vertical-align:middle;margin-right:6px;"></i>
+                            Remove Background
+                        </label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="remove-bg-toggle">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                </div>
+
+                <div class="upload-area" id="upload-area">
+                    <div class="upload-icon">
+                        <i data-lucide="upload-cloud"></i>
+                    </div>
+                    <h3>Drop your image here</h3>
+                    <p>or click to browse</p>
+                    <input type="file" id="file-input" accept="image/*" hidden>
+                </div>
+
+                <!-- Background Removal Processing Overlay -->
+                <div class="bg-removal-overlay hidden" id="bg-removal-overlay">
+                    <div class="bg-removal-card">
+                        <div class="bg-removal-spinner"></div>
+                        <h3>Removing Background...</h3>
+                        <p id="bg-removal-status">Sending image to processing server...</p>
+                        <div class="bg-removal-progress-bar">
+                            <div class="bg-removal-progress-fill" id="bg-removal-progress"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Right Panel - Paper Preview -->
+        <section class="preview-section">
+            <div class="preview-header">
+                <h3>Preview</h3>
+                <div class="preview-actions hidden" id="preview-actions">
+                    <button class="action-btn" id="print-btn">
+                        <i data-lucide="printer"></i>
+                        <span>Print</span>
+                    </button>
+                    <button class="action-btn" id="save-pdf">
+                        <i data-lucide="file-text"></i>
+                        <span>Save as PDF</span>
+                    </button>
+                    <button class="action-btn" id="save-png">
+                        <i data-lucide="image"></i>
+                        <span>Save as PNG</span>
+                    </button>
+                    <button class="action-btn" id="save-jpg">
+                        <i data-lucide="image"></i>
+                        <span>Save as JPG</span>
+                    </button>
+                </div>
+            </div>
+            <div class="preview-container">
+                <div class="paper-preview" id="paper-preview">
+                    <!-- Images will be generated here -->
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Image Crop Modal -->
+    <div class="modal-overlay hidden" id="crop-modal-overlay">
+        <div class="modal crop-modal">
+            <div class="modal-header">
+                <h2>Crop & Resize Image</h2>
+                <button class="modal-close" id="crop-modal-close">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="modal-body p-0">
+                <div class="cropper-container">
+                    <img id="crop-image-preview" src="" alt="To crop">
+                </div>
+                
+                <div class="crop-controls">
+                    <div class="form-group mb-0">
+                        <label>Aspect Ratio</label>
+                        <div class="ratio-options">
+                            <button class="ratio-btn active" data-ratio="NaN">Free</button>
+                            <button class="ratio-btn" data-ratio="1">1:1</button>
+                            <button class="ratio-btn" data-ratio="0.6666">2:3</button>
+                            <button class="ratio-btn" data-ratio="0.75">3:4</button>
+                            <button class="ratio-btn" data-ratio="0.707">A4 (Portrait)</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="secondary-btn" id="crop-cancel">Cancel</button>
+                <div class="footer-right">
+                    <button class="action-btn-minimal" id="crop-reset">
+                        <i data-lucide="rotate-ccw"></i>
+                        <span>Reset</span>
+                    </button>
+                    <button class="primary-btn" id="crop-ok" style="width: auto; min-width: 140px;">
+                        <span>Apply Crop</span>
+                        <i data-lucide="check"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Configuration Modal -->
+    <div class="modal-overlay hidden" id="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Image Configuration</h2>
+                <button class="modal-close" id="modal-close">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Number of Images</label>
+                    <input type="number" id="num-images" class="large-input" min="1" max="100" value="1">
+                </div>
+
+                <div class="form-group">
+                    <label>Grid Configuration</label>
+                    <div class="input-row">
+                        <div class="input-field">
+                            <label>Images Per Row</label>
+                            <input type="number" id="images-per-row" class="large-input" placeholder="Auto" min="1" max="20">
+                        </div>
+                        <div class="input-field">
+                            <label>Images Per Column</label>
+                            <input type="number" id="images-per-column" class="large-input" placeholder="Auto" min="1" max="20">
+                        </div>
+                    </div>
+                    <p class="helper-text">Leave empty for automatic grid layout</p>
+                </div>
+
+                <div class="form-group">
+                    <label>Image Size</label>
+                    <div class="size-presets-grid">
+                        <button class="preset-btn active" data-width="40" data-height="60">4 × 6 cm</button>
+                        <button class="preset-btn" data-width="40" data-height="50">4 × 5 cm</button>
+                        <button class="preset-btn" data-width="50" data-height="70">5 × 7 cm</button>
+                        <button class="preset-btn" data-width="50" data-height="50">5 × 5 cm</button>
+                        <button class="preset-btn" data-width="100" data-height="150">10 × 15 cm</button>
+                        <button class="preset-btn" data-width="30" data-height="40">3 × 4 cm</button>
+                        <button class="preset-btn" data-width="35" data-height="45">3.5 × 4.5 cm (Visa)</button>
+                        <button class="preset-btn" data-width="35" data-height="45">Passport (35 × 45 mm)</button>
+                        <button class="preset-btn" data-fit="true">Fit to Frame</button>
+                        <button class="preset-btn" data-custom="true">Custom</button>
+                    </div>
+                </div>
+
+                <div id="custom-image-size" class="form-group hidden">
+                    <div class="input-row">
+                        <div class="input-field">
+                            <label>Width (mm)</label>
+                            <input type="number" id="image-width" class="large-input" placeholder="102" min="10" max="300">
+                        </div>
+                        <div class="input-field">
+                            <label>Height (mm)</label>
+                            <input type="number" id="image-height" class="large-input" placeholder="152" min="10" max="300">
+                        </div>
+                    </div>
+                    <div class="toggle-row" style="margin-top: 0.5rem;">
+                        <label style="font-size: 0.85rem; color: var(--text-muted);">Maintain Aspect Ratio</label>
+                        <label class="toggle-switch" style="width: 44px; height: 24px;">
+                            <input type="checkbox" id="aspect-ratio-toggle" checked>
+                            <span class="toggle-slider" style="border-radius: 24px;"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Border Settings Section (appears after image upload) -->
+                <div class="form-group form-group-compact" id="border-settings-section">
+                    <label>Border Settings</label>
+                    <div class="border-compact-wrapper">
+                        <div class="border-compact-row">
+                            <div class="border-color-compact">
+                                <label for="image-border-color" class="compact-label">Color</label>
+                                <input type="color" id="image-border-color" class="border-color-minimal" value="#000000">
+                            </div>
+                            <div class="border-thickness-compact">
+                                <label for="image-border-thickness" class="compact-label">Thickness (px)</label>
+                                <input type="number" id="image-border-thickness" class="border-thickness-minimal" value="1" min="1" step="1">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="toggle-row">
+                        <label>Add Logo</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="logo-toggle">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="toggle-row">
+                        <label>Add Text Under Images</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="text-toggle">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div id="text-input-group" class="form-group hidden">
+                    <label>Name</label>
+                    <input type="text" id="image-text" class="large-input" placeholder="Enter name...">
+                    
+                    <label style="margin-top: 1rem;">National Identification Number</label>
+                    <input type="text" id="national-id-text" class="large-input" placeholder="Enter national ID...">
+                    
+                    <div style="margin-top: 1rem; padding: 1rem; background: rgba(124, 58, 237, 0.05); border: 1px solid rgba(124, 58, 237, 0.15); border-radius: 12px; margin-bottom: 1rem;">
+                        <label style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.75rem; display: block;">Name Customization</label>
+                        <div class="input-row">
+                            <div class="input-field">
+                                <label style="font-size: 0.8rem;">Font Size (px)</label>
+                                <input type="number" id="name-font-size" class="large-input" value="12" min="6" max="36" style="padding: 0.6rem 0.75rem;">
+                            </div>
+                            <div class="input-field">
+                                <label style="font-size: 0.8rem;">Font Color</label>
+                                <input type="color" id="name-font-color" value="#000000" style="width: 100%; height: 42px; border: 2px solid var(--border-color); border-radius: 12px; cursor: pointer;">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 1rem; padding: 1rem; background: rgba(124, 58, 237, 0.05); border: 1px solid rgba(124, 58, 237, 0.15); border-radius: 12px;">
+                        <label style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.75rem; display: block;">National ID Customization</label>
+                        <div class="input-row">
+                            <div class="input-field">
+                                <label style="font-size: 0.8rem;">Font Size (px)</label>
+                                <input type="number" id="national-id-font-size" class="large-input" value="12" min="8" max="24" style="padding: 0.6rem 0.75rem;">
+                            </div>
+                            <div class="input-field">
+                                <label style="font-size: 0.8rem;">Font Color</label>
+                                <input type="color" id="national-id-font-color" value="#000000" style="width: 100%; height: 42px; border: 2px solid var(--border-color); border-radius: 12px; cursor: pointer;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="preview-info">
+                    <div class="info-row">
+                        <span>Final Image Size:</span>
+                        <strong id="final-dimensions">102 × 152 mm</strong>
+                    </div>
+                    <div class="info-row">
+                        <span>Grid Layout:</span>
+                        <strong id="grid-layout">Auto</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="secondary-btn" id="modal-cancel">Cancel</button>
+                <button class="primary-btn" id="modal-ok">
+                    <span>Generate Layout</span>
+                    <i data-lucide="check"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="custom-print.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

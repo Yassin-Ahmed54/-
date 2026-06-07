@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Export Test</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <h1>Export System Test</h1>
+    <button onclick="testExport()">Test Export</button>
+    <div id="result"></div>
+    
+    <script>
+        function testExport() {
+            const result = document.getElementById('result');
+            result.innerHTML = '<p>Testing...</p>';
+            
+            // Test 1: Check jsPDF
+            if (!window.jspdf) {
+                result.innerHTML += '<p style="color:red;">❌ jsPDF not loaded</p>';
+                return;
+            }
+            result.innerHTML += '<p style="color:green;">✅ jsPDF loaded</p>';
+            
+            // Test 2: Create canvas
+            const canvas = document.createElement('canvas');
+            canvas.width = 800;
+            canvas.height = 600;
+            const ctx = canvas.getContext('2d');
+            
+            if (!ctx) {
+                result.innerHTML += '<p style="color:red;">❌ Canvas context failed</p>';
+                return;
+            }
+            result.innerHTML += '<p style="color:green;">✅ Canvas context created</p>';
+            
+            // Test 3: Draw on canvas
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, 800, 600);
+            ctx.fillStyle = '#000000';
+            ctx.font = '24px Arial';
+            ctx.fillText('Test Export', 50, 50);
+            result.innerHTML += '<p style="color:green;">✅ Canvas drawing works</p>';
+            
+            // Test 4: Export PNG
+            try {
+                canvas.toBlob((blob) => {
+                    if (blob) {
+                        result.innerHTML += '<p style="color:green;">✅ PNG export works (blob created)</p>';
+                        
+                        // Download PNG
+                        const url = URL.createObjectURL(blob);
+                        const link = document.createElement('a');
+                        link.download = 'test-export.png';
+                        link.href = url;
+                        link.click();
+                        URL.revokeObjectURL(url);
+                        
+                        result.innerHTML += '<p style="color:green;">✅ PNG downloaded</p>';
+                    } else {
+                        result.innerHTML += '<p style="color:red;">❌ PNG blob is null</p>';
+                    }
+                });
+            } catch(e) {
+                result.innerHTML += '<p style="color:red;">❌ PNG export error: ' + e.message + '</p>';
+            }
+            
+            // Test 5: Export JPG
+            try {
+                canvas.toBlob((blob) => {
+                    if (blob) {
+                        result.innerHTML += '<p style="color:green;">✅ JPG export works (blob created)</p>';
+                        
+                        // Download JPG
+                        const url = URL.createObjectURL(blob);
+                        const link = document.createElement('a');
+                        link.download = 'test-export.jpg';
+                        link.href = url;
+                        link.click();
+                        URL.revokeObjectURL(url);
+                        
+                        result.innerHTML += '<p style="color:green;">✅ JPG downloaded</p>';
+                    } else {
+                        result.innerHTML += '<p style="color:red;">❌ JPG blob is null</p>';
+                    }
+                }, 'image/jpeg', 1.0);
+            } catch(e) {
+                result.innerHTML += '<p style="color:red;">❌ JPG export error: ' + e.message + '</p>';
+            }
+            
+            // Test 6: Export PDF
+            try {
+                const imgData = canvas.toDataURL('image/png');
+                const { jsPDF } = window.jspdf;
+                const pdf = new jsPDF({
+                    orientation: 'portrait',
+                    unit: 'mm',
+                    format: 'a4'
+                });
+                
+                pdf.addImage(imgData, 'PNG', 0, 0, 210, 297);
+                pdf.save('test-export.pdf');
+                
+                result.innerHTML += '<p style="color:green;">✅ PDF exported and downloaded</p>';
+            } catch(e) {
+                result.innerHTML += '<p style="color:red;">❌ PDF export error: ' + e.message + '</p>';
+            }
+            
+            result.innerHTML += '<h2>Test Complete!</h2>';
+        }
+    </script>
+</body>
+</html>
